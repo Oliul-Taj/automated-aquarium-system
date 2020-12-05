@@ -22,6 +22,10 @@ Built in November–December 2020.
 |---|---|
 | ![](images/test-setup.jpg) | ![](images/sensors-in-water.jpg) |
 
+| PCB before soldering | pH scale |
+|---|---|
+| ![](images/pcb-before-soldering.jpg) | ![](images/ph-chart.png) |
+
 ## Repo layout
 ```
 firmware/taj_final/taj_final.ino   Arduino sketch (Blynk + DS18B20 + pH)
