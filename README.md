@@ -12,6 +12,12 @@ Built in November–December 2020.
   <img src="images/system-setup.png" width="760" alt="Automated Aquarium System setup diagram">
 </p>
 
+## Status and comparison
+
+- **Status:** Completed hardware and firmware prototype (ETE 2200, 2020); not deployed as a public service.
+- **Collaboration:** Collaboration is invited — open an issue or pull request, or reach out via my [GitHub profile](https://github.com/Oliul-Taj).
+- **Comparison:** Compared to Raspberry Pi-based controllers like [reef-pi](https://reef-pi.github.io/), this build monitors temperature (DS18B20) and pH (PH-4502C) on a single-layer DIY PCB using an Arduino Uno + ESP8266 and Blynk, keeping hardware minimal at the cost of no built-in dosing or relay automation.
+
 ## Hardware
 - Arduino Uno
 - ESP8266 (AT firmware, communicating over `SoftwareSerial` at 9600 baud)
