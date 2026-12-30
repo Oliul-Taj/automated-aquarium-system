@@ -41,10 +41,23 @@ Built in November–December 2020.
 
 ## Running it
 1. Install the Arduino libraries: **Blynk** (legacy `ESP8266_Lib` / `BlynkSimpleShieldEsp8266`), **OneWire**, and **DallasTemperature**.
-2. Open `firmware/taj_final/taj_final.ino` and enter your own Blynk auth token and Wi-Fi credentials (left blank in this repo).
+2. Open `firmware/aquarium_monitor/aquarium_monitor.ino` and enter your own Blynk auth token and Wi-Fi credentials (left blank in this repo).
 3. Upload to an Arduino Uno and wire the ESP8266 to pins 9 (RX) and 8 (TX).
 
 > Note: this firmware targets the legacy Blynk 1.0 app, which has since been retired. The sensor reading code still works; the cloud reporting part would need porting to Blynk IoT or another service.
+
+The sketch uses the legacy Blynk library 0.6.1 (`ESP8266_Lib` and `BlynkSimpleShieldEsp8266`), OneWire and DallasTemperature.
+
+## Compile check
+
+With [PlatformIO](https://platformio.org/) installed:
+
+```bash
+bash tools/fetch_blynk_legacy.sh   # downloads Blynk 0.6.1 into lib/ (not stored in the repository)
+pio run                           # builds for Arduino Uno
+```
+
+The PlatformIO registry only has Blynk 1.x, which no longer includes the legacy shield headers, so the 0.6.1 release is downloaded separately.
 
 ## Documentation
 - [Automated Aquarium System course report (PDF)](docs/Automated-Aquarium-System-report.pdf)
@@ -56,8 +69,11 @@ Built in November–December 2020.
 │   ├── Automated-Aquarium-System-report.pdf
 │   └── system-setup.drawio
 ├── firmware/
-│   └── taj_final/taj_final.ino  # Arduino sketch (Blynk + DS18B20 + pH)
+│   └── aquarium_monitor/aquarium_monitor.ino  # Arduino sketch (Blynk + DS18B20 + pH)
 ├── images/                      # Setup diagram, PCB stages, bench test & pH chart
 ├── LICENSE
+├── tools/
+│   └── fetch_blynk_legacy.sh    # Downloads the legacy Blynk 0.6.1 libraries
+├── platformio.ini               # Compile check
 └── README.md
 ```
